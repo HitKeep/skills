@@ -24,7 +24,7 @@ jobs:
           mkdir -p dist
           go run ./cmd/skillpack \
             -public-dir "dist/public" \
-            -base-url "https://hitkeep.com/skills/${TAG}" \
+            -base-url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}" \
             -bundle "dist/hitkeep-analytics-${TAG#v}.zip"
           (cd dist && sha256sum "hitkeep-analytics-${TAG#v}.zip" public/*.zip public/index.json | LC_ALL=C sort > SHA256SUMS)
       - name: Publish GitHub release
@@ -39,3 +39,16 @@ jobs:
             dist/SHA256SUMS \
             --title "HitKeep Skills $TAG" \
             --generate-notes
+      - name: Verify public discovery downloads
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          base="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}"
+          curl --fail --silent --show-error --location --retry 4 --retry-all-errors "$base/index.json" -o "$RUNNER_TEMP/index.json"
+          cmp dist/public/index.json "$RUNNER_TEMP/index.json"
+          jq -er '.skills[] | [.name, .url, .digest] | @tsv' "$RUNNER_TEMP/index.json" > "$RUNNER_TEMP/skills.tsv"
+          while IFS=$'\t' read -r name url digest; do
+            test "$url" = "$base/$name.zip"
+            curl --fail --silent --show-error --location --retry 4 --retry-all-errors "$url" -o "$RUNNER_TEMP/archive.zip"
+            echo "${digest#sha256:}  $RUNNER_TEMP/archive.zip" | sha256sum --check --status
+          done < "$RUNNER_TEMP/skills.tsv"

@@ -1,6 +1,6 @@
 {
   "name": "hitkeep-analytics",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Read-only HitKeep analytics workflows for traffic diagnosis, funnel timing & breakdowns, ecommerce, AI visibility, and tracking verification.",
   "author": {
     "name": "HitKeep"

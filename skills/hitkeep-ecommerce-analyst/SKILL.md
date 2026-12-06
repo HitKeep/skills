@@ -1,6 +1,6 @@
 ---
 name: hitkeep-ecommerce-analyst
-description: 'Use this skill whenever the user asks about HitKeep revenue, orders, average order value, products, UTM campaign ROI, goal conversion, checkout or SaaS/lead funnel drop-off, funnel step timing, page dwell vs transition bottlenecks, or per-dimension funnel breakdowns (entry_source, ai_source, device, country, browser, landing, UTM).'
+description: 'Use this skill whenever the user asks about HitKeep revenue, orders, average order value, products, campaign revenue, ROAS or ROI evidence, goal conversion, checkout or SaaS/lead funnel drop-off, funnel step timing, page dwell vs transition bottlenecks, or per-dimension funnel breakdowns (entry_source, ai_source, device, country, browser, landing, UTM).'
 ---
 
 # HitKeep Ecommerce & Funnel Analyst
