@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - uses: actions/setup-go@4b73464bb391d4059bd26b0524d20df3927bd417 # v6
+        with:
+          go-version: "1.24"
+      - run: go test -race ./...
+      - name: Build deterministic release archives
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          mkdir -p dist
+          go run ./cmd/skillpack \
+            -public-dir "dist/public" \
+            -base-url "https://hitkeep.com/skills/${TAG}" \
+            -bundle "dist/hitkeep-analytics-${TAG#v}.zip"
+          (cd dist && sha256sum "hitkeep-analytics-${TAG#v}.zip" public/*.zip public/index.json | LC_ALL=C sort > SHA256SUMS)
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" \
+            "dist/hitkeep-analytics-${TAG#v}.zip" \
+            dist/public/*.zip \
+            dist/public/index.json \
+            dist/SHA256SUMS \
+            --title "HitKeep Skills $TAG" \
+            --generate-notes

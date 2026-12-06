@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify HitKeep Tracking"
+  short_description: "Verify HitKeep script, events, dwell, and ingest health"
+  default_prompt: "Use $hitkeep-tracking-verifier to verify this HitKeep installation, dwell, or event-collection problem."

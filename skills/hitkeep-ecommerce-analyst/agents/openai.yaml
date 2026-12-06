@@ -1,0 +1,4 @@
+interface:
+  display_name: "Analyze HitKeep Conversions"
+  short_description: "Explain revenue, funnel timing, drop-off, and breakdowns"
+  default_prompt: "Use $hitkeep-ecommerce-analyst to analyze this HitKeep funnel, conversion, or revenue question with aggregate evidence."

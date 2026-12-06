@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hitkeep-analytics",
+  "version": "1.0.0",
+  "description": "Read-only HitKeep analytics workflows for traffic diagnosis, funnel timing & breakdowns, ecommerce, AI visibility, and tracking verification.",
+  "author": {
+    "name": "HitKeep"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "HitKeep Analytics",
+        "shortDescription": "Analyze HitKeep traffic, funnels, and AI visibility",
+        "developerName": "HitKeep",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://hitkeep.com"
+      }
+    }
+  }
+}

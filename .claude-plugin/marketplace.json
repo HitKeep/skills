@@ -1,15 +1,15 @@
 {
   "name": "hitkeep",
-  "description": "First-party HitKeep analytics skills for connected assistants.",
+  "description": "Official HitKeep product analytics skills for Claude Code, Codex, and connected MCP assistants.",
   "owner": {
     "name": "HitKeep"
   },
   "plugins": [
     {
       "name": "hitkeep-analytics",
-      "source": "./plugins/hitkeep-analytics",
-      "description": "Read-only HitKeep analytics workflows for connected assistants.",
-      "version": "2.20.2"
+      "source": "./",
+      "description": "Read-only HitKeep analytics workflows for traffic diagnosis, funnel timing & breakdowns, ecommerce, AI visibility, and tracking verification.",
+      "version": "1.0.0"
     }
   ]
 }
