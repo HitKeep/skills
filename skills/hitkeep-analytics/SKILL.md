@@ -1,19 +1,15 @@
 ---
 name: hitkeep-analytics
-description: 'Use this skill for general HitKeep web analytics questions, multi-metric summaries, entry journeys, funnel or goal overviews, annotations, QR campaigns, Web Vitals, Search Console, Opportunities, or MCP setup. Route to a specialist skill when the task specifically targets a traffic spike/drop (hitkeep-traffic-diagnosis), revenue or funnel conversion/timing (hitkeep-ecommerce-analyst), AI crawlers/referrals (hitkeep-ai-visibility-analyst), or broken tracking (hitkeep-tracking-verifier).'
+description: 'Use for general HitKeep web analytics, saved segments, imported GA4 views, entry journeys, goals, annotations, QR campaigns, Web Vitals, Search Console landing outcomes, Opportunities or MCP setup. Route to a specialist for traffic shifts, conversions, AI visibility or tracking verification.'
 ---
 
 # HitKeep Analytics
 
-Read [procedure.md](references/procedure.md) before analyzing data. It is the canonical, transport-neutral reasoning procedure shared with HitKeep Ask AI.
+Read [procedure.md](references/procedure.md). Use production HitKeep MCP for read-only aggregates and official docs.
 
-## External-agent adapter
-
-- Use production HitKeep MCP for scoped, read-only aggregate analytics and official docs lookup.
-- Connect via **Integration → Assistants** using resource-bound OAuth (`sites:read analytics:read` plus consented sites) or a scoped API-client bearer token. See the [MCP guide](https://hitkeep.com/guides/integrations/mcp/). Installing skills does not grant data access.
-- Call `hitkeep_list_sites` first, then request only the site overview `sections` or specialist tools needed; inspect live tool schemas instead of assuming defaults.
-- Use `hitkeep_get_annotations` before explaining movement, `hitkeep_get_entry_journeys` for landing-page follow-through and dwell, and `hitkeep_get_funnel_stats` (with optional `filters` and `breakdown`) for funnel drop-off and timing.
-- If MCP is unavailable, state what cannot be verified and fall back to official HitKeep docs or user-provided data.
-- Never use local `hk` developer MCP for customer analytics, and never request dashboard cookies, raw visitor/hit rows, credentials, billing mutations, or admin actions.
-
-Delegate to `$hitkeep-traffic-diagnosis`, `$hitkeep-ecommerce-analyst`, `$hitkeep-ai-visibility-analyst`, or `$hitkeep-tracking-verifier` when installed and the question matches one specialist.
+- Connect via **Integration → Assistants** with resource-bound OAuth (`sites:read analytics:read` and site consent) or a scoped API-client bearer token. See the [MCP guide](https://hitkeep.com/guides/integrations/mcp/).
+- Start with `hitkeep_list_sites`. Check available schemas and request only needed `hitkeep_get_site_overview` sections. Use `hitkeep_get_annotations` for context.
+- Discover site-shared definitions with `hitkeep_list_saved_segments`. Apply `segment_name` only where supported. Use `hitkeep_get_entry_journeys` for landing paths and `hitkeep_get_funnel_stats` for step timing.
+- For retained imports use `hitkeep_get_ga4_views` with an API client allowed to manage imports and 1–90 inclusive property dates. The analytics OAuth grant alone cannot read import history.
+- For search use `hitkeep_get_search_console_performance`. Pass `mapping_revision`, the same Pacific dates and a clean overall Web page URL to `hitkeep_get_search_console_landings`.
+- State access gaps. Use official docs or user-supplied aggregates if the service is unavailable. Never use developer MCP or request secrets, cookies, raw hits, billing or admin changes.

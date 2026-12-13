@@ -1,4 +1,4 @@
 interface:
   display_name: "Analyze HitKeep AI Visibility"
-  short_description: "Interpret AI crawlers, referrals, and AI-source funnels"
-  default_prompt: "Use $hitkeep-ai-visibility-analyst to analyze these HitKeep AI visibility signals without overstating correlation."
+  short_description: "Compare Google AI, saved citations and AI referrals"
+  default_prompt: "Use $hitkeep-ai-visibility-analyst to compare Google AI search performance, saved DataForSEO snapshots and referral sessions separately."

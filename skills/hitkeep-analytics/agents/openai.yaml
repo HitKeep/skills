@@ -1,4 +1,4 @@
 interface:
   display_name: "Analyze HitKeep"
-  short_description: "Analyze scoped HitKeep analytics, journeys, and funnels"
-  default_prompt: "Use $hitkeep-analytics to answer this HitKeep analytics question with scoped aggregate evidence."
+  short_description: "Analyze HitKeep reports, segments and imported GA4 views"
+  default_prompt: "Use $hitkeep-analytics to answer this question with authorized aggregate data and flag gaps in coverage."

@@ -19,7 +19,7 @@ func TestAnalyticsProceduresAreTransportNeutral(t *testing.T) {
 	if len(procedures) != len(canonicalSkills) {
 		t.Fatalf("got %d procedures, want %d", len(procedures), len(canonicalSkills))
 	}
-	forbidden := []string{"MCP", "API client token", "./hk", "hk_doctor", "TranslocoPipe", "demo@example.com", "demo1234"}
+	forbidden := []string{"MCP", "hitkeep_get_", "hitkeep_list_", "API client token", "./hk", "hk_doctor", "TranslocoPipe", "demo@example.com", "demo1234"}
 	for _, p := range procedures {
 		if p.Title == "" || strings.TrimSpace(p.Markdown) == "" {
 			t.Errorf("%s has empty title or body", p.Name)
@@ -89,6 +89,26 @@ func TestSkillContractsAndOpenAIMetadata(t *testing.T) {
 		prompt := yamlQuoted(string(openAI), "default_prompt")
 		if !strings.Contains(prompt, "$"+name) {
 			t.Errorf("%s default_prompt missing $%s: %q", name, name, prompt)
+		}
+	}
+}
+
+func TestSharedReportAdapters(t *testing.T) {
+	tools := map[string][]string{
+		"hitkeep-analytics":             {"list_saved_segments", "get_ga4_views", "get_search_console_landings"},
+		"hitkeep-ai-visibility-analyst": {"get_ai_activity", "get_dataforseo_citations", "get_search_console_performance", "get_search_console_context"},
+		"hitkeep-traffic-diagnosis":     {"get_search_console_performance", "get_search_console_landings", "get_visible_time"},
+		"hitkeep-tracking-verifier":     {"get_tracking_status", "get_excluded_crawlers", "get_visible_time"},
+	}
+	for name, reads := range tools {
+		adapter, err := PublicFile(name + "/SKILL.md")
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, read := range reads {
+			if !bytes.Contains(adapter, []byte("`hitkeep_"+read+"`")) {
+				t.Errorf("%s missing hitkeep_%s", name, read)
+			}
 		}
 	}
 }

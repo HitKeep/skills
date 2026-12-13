@@ -69,6 +69,7 @@ func TestSkillTriggerRoutingEval(t *testing.T) {
 		want   string // "" means out-of-scope distractor (must score below threshold)
 	}{
 		// hitkeep-traffic-diagnosis
+		{"Which referrers explain our traffic shifts after deploys?", "hitkeep-traffic-diagnosis"},
 		{"Why did HitKeep traffic and pageviews spike compared with last weekday?", "hitkeep-traffic-diagnosis"},
 		{"Which pages and referrers drove the drop in sessions after our deploy?", "hitkeep-traffic-diagnosis"},
 		{"Did bounce rate shift because of bot traffic or a source mix change?", "hitkeep-traffic-diagnosis"},
@@ -81,16 +82,23 @@ func TestSkillTriggerRoutingEval(t *testing.T) {
 		{"Analyze HitKeep revenue, orders, average order value, and UTM campaign ROI.", "hitkeep-ecommerce-analyst"},
 
 		// hitkeep-ai-visibility-analyst
+		{"Compare Google AI Overviews and AI Mode with our Search Console performance.", "hitkeep-ai-visibility-analyst"},
+		{"Are the saved DataForSEO source citations for ChatGPT missing or zero?", "hitkeep-ai-visibility-analyst"},
 		{"How many GPTBot and ClaudeBot crawler fetches hit our docs vs ChatGPT referrals?", "hitkeep-ai-visibility-analyst"},
 		{"Check AI visibility citation yield and fetch status failures for PerplexityBot.", "hitkeep-ai-visibility-analyst"},
 		{"Compare AI discovery with organic Search Console traffic and AI-source funnel conversions.", "hitkeep-ai-visibility-analyst"},
 
 		// hitkeep-tracking-verifier
+		{"Verify tracker version and stale proxy caches.", "hitkeep-tracking-verifier"},
+		{"How many excluded crawler requests came from OAI-SearchBot?", "hitkeep-tracking-verifier"},
 		{"Is HitKeep tracking installed and firing? We see missing pageviews and zero reports.", "hitkeep-tracking-verifier"},
 		{"Verify automatic events like outbound clicks, downloads, and form submissions plus CSP and ad blockers.", "hitkeep-tracking-verifier"},
 		{"Check why visible-time dwell gaps appear on our WordPress install with Do Not Track.", "hitkeep-tracking-verifier"},
 
 		// hitkeep-analytics (general / multi-surface)
+		{"Read the exact daily GA4 views in this imported history.", "hitkeep-analytics"},
+		{"What are the Search Console landing outcomes by page?", "hitkeep-analytics"},
+		{"Show saved segments for the reported site.", "hitkeep-analytics"},
 		{"Give me a general HitKeep web analytics summary with entry journeys, goals, annotations, and QR campaigns.", "hitkeep-analytics"},
 		{"How do I check HitKeep Opportunities, Web Vitals, and MCP setup?", "hitkeep-analytics"},
 

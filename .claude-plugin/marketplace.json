@@ -8,7 +8,7 @@
     {
       "name": "hitkeep-analytics",
       "source": "./",
-      "description": "Read-only HitKeep analytics workflows for traffic diagnosis, funnel timing & breakdowns, ecommerce, AI visibility, and tracking verification.",
+      "description": "Read-only HitKeep analytics for traffic, funnels, ecommerce, Google Search Console, saved DataForSEO citations, imported GA4 views and tracking coverage.",
       "version": "1.0.1"
     }
   ]

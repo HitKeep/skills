@@ -1,4 +1,4 @@
 interface:
   display_name: "Diagnose HitKeep Traffic"
-  short_description: "Explain HitKeep traffic spikes, drops, and source shifts"
-  default_prompt: "Use $hitkeep-traffic-diagnosis to diagnose this HitKeep traffic change with ranked aggregate evidence."
+  short_description: "Diagnose traffic changes and search landing outcomes"
+  default_prompt: "Use $hitkeep-traffic-diagnosis to rank causes of this traffic change using matched periods and tracking coverage."

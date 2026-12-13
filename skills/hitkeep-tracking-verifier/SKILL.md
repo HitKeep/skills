@@ -1,14 +1,13 @@
 ---
 name: hitkeep-tracking-verifier
-description: 'Use this skill whenever the user asks whether HitKeep tracking is installed, firing, or broken—including zero or missing pageviews, custom or automatic events (outbound clicks, downloads, form submissions), visible-time dwell gaps, WordPress or tracking-snippet installs, ad blockers, consent, CSP, Do Not Track, hostname mismatches, or trusted-proxy issues.'
+description: 'Use for HitKeep tracking verification, installed or firing scripts, tracker version, stale proxy caches, missing pageviews, automatic events, outbound clicks, downloads, form submissions, visible-time dwell gaps, excluded crawlers like OAI-SearchBot, WordPress, blockers, CSP or Do Not Track.'
 ---
 
 # HitKeep Tracking Verifier
 
-Read [procedure.md](references/procedure.md) and follow it as the canonical verification procedure.
+Read [procedure.md](references/procedure.md). Check available production HitKeep MCP schemas and official setup docs.
 
-## External-agent adapter
-
-- Use production HitKeep MCP (`hitkeep_get_site_overview`, `hitkeep_get_event_names`, `hitkeep_get_event_breakdown`, `hitkeep_get_entry_journeys`, and official HitKeep docs) for aggregate evidence and setup reference.
-- Pair aggregate checks with dashboard setup status, Live visitors, or browser/server network proof when confirming a fresh install; aggregate counts alone cannot prove raw browser requests.
-- Never call tracking fixed until an expected hit or event appears on an authorized surface.
+- Use `hitkeep_get_tracking_status` with only the site ID. Compare the latest hit and event times with the test action.
+- For event coverage use `hitkeep_get_event_names` and `hitkeep_get_event_breakdown`. For sampled dwell use `hitkeep_get_visible_time` with the relevant dates and filters.
+- Use `hitkeep_get_excluded_crawlers` for 1–90 inclusive UTC dates. Separate pageview, event, Web Vitals and visible-time requests.
+- Verify a fresh install with browser, server or Live evidence before calling it fixed.

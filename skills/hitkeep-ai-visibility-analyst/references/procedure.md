@@ -1,9 +1,6 @@
 # AI visibility procedure
 
-1. Clarify the target: crawler fetch access, human AI-referred visits, fetch-to-visit correlation, HTTP fetch failures, downstream conversion quality, or organic-search context.
-2. Query AI visibility with supported dimensions only. Add site overview, Search Console (check sync status first), or `ai_source` funnel/entry-journey context only when materially relevant.
-3. Keep server-side crawler fetches strictly separate from human AI-referred visits. A fetched path later getting AI-referred traffic is directional correlation, never proof that the same assistant cited or caused the visit.
-4. Separate assistant families from bot names, treat citation yield directionally at small samples, and check HTTP status codes, robots/access rules, and resource types before blaming content quality.
-5. Never claim answer placement, ranking, or source attribution unsupported by aggregates.
-
-Report: **Finding**, **Fetch-vs-referral evidence**, **Search/conversion context**, **Next action**, **Caveats**.
+1. Separate tracked agent hits, server-log fetches and AI referral sessions. Requests combine hits and fetches. Never sum sessions across buckets. Only path and bot filters narrow logs. An AI referral source filter excludes logs. Check log-only network metrics, HTTP failures and resource types before blaming content. Path correlation cannot prove a citation or a visit's cause.
+2. Compare final Search Console Web and Google AI separately on matching Pacific dates. Check mapping before interpreting empty results. A ready sync alone cannot confirm AI or date coverage. Compare clicks, impressions and CTR only where reported. Never add them. AI combines Overviews and AI Mode without query, appearance, position or feature split. Keep AI pages separate from country and device. Check total and table coverage independently. Nulls are unknown.
+3. Overlay site-wide sessions, AI referrals and requests only as context. Search filters do not narrow these counts. For a clean page URL in a complete overall Web report, landing and goal sessions span all sources. Never attribute them to Google AI.
+4. Compare saved DataForSEO source snapshots only within one platform, location and language. Google covers AI Overviews here. Cite capture times. Never sum snapshots. Mentions and estimated AI search volume cannot establish visits, rankings or specific answers. An empty list means no saved evidence. A `no_data` row has unknown counts. Preserve measured zeros. Use AI source funnel breakdowns to compare referral conversions.
