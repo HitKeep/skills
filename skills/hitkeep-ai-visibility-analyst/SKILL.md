@@ -5,8 +5,8 @@ description: 'Use for HitKeep AI visibility, Google Search Console AI Overviews 
 
 # HitKeep AI Visibility Analyst
 
-Read [procedure.md](references/procedure.md). Check production HitKeep MCP schemas for authorized reports. Choose only the relevant read.
+Read [procedure.md](references/procedure.md). Use only available production HitKeep MCP reports. Flag missing signals.
 
-- Use `hitkeep_get_ai_activity` for requests and referrals, `hitkeep_get_ai_visibility` with `include_correlation` for path patterns, or `hitkeep_get_funnel_stats` with `ai_source` breakdown for conversion.
-- Use `hitkeep_get_search_console_performance` with `scope` set to `overall` or `generativeAi` and 1–90 inclusive Pacific dates. Pass the same dates and `mapping_revision` to `hitkeep_get_search_console_context` for site-wide trends ending at least three days ago. Use `hitkeep_get_search_console_status` to check mapping and legacy `hitkeep_get_search_console` sync. Only the performance report provides Google AI coverage.
-- Read `hitkeep_get_dataforseo_citations` using RFC3339 capture times, inclusive `from` and exclusive `to`, up to 90 days. Match `platform` (`google` or `chat_gpt`), `location_code` and `language_code`. Check `truncated`. Never request a key or initiate paid checks.
+- Use `hitkeep_get_ai_activity` for requests and referrals, `hitkeep_get_ai_visibility` with `include_correlation` for path patterns, or `hitkeep_get_funnel_stats` with `ai_source` breakdown for conversions.
+- Use `hitkeep_get_search_console_performance` with `scope` set to `overall` or `generativeAi` for 1–90 inclusive Pacific dates. Reuse the dates and `mapping_revision` in `hitkeep_get_search_console_context` for site trends ending at least three days ago. Check mapping with `hitkeep_get_search_console_status`. Never infer Google AI coverage from legacy `hitkeep_get_search_console`.
+- For `hitkeep_get_dataforseo_citations`, use RFC3339 capture times over at most 90 days, inclusive `from` and exclusive `to`. Match `platform` (`google` or `chat_gpt`), `location_code` and `language_code`. Check `truncated`. Never request keys or start paid checks.

@@ -5,8 +5,8 @@ description: 'Use for HitKeep traffic, pageview, session, visitor or bounce rate
 
 # HitKeep Traffic Diagnosis
 
-Read [procedure.md](references/procedure.md). Inspect production HitKeep MCP schemas for authorized aggregates.
+Read [procedure.md](references/procedure.md). Use the reports available through production HitKeep MCP. Flag missing evidence.
 
-- Compare `hitkeep_get_annotations`, `hitkeep_get_site_overview` and `hitkeep_get_breakdown` using matched periods. Supply `compare_from` and `compare_to` where supported. Check `comparison_basis` for change shares.
-- Use `hitkeep_get_entry_journeys` and `hitkeep_get_visible_time` for engagement. Check `hitkeep_get_tracking_status` or `hitkeep_get_excluded_crawlers` for measurement changes.
-- For organic trends use `hitkeep_get_search_console_performance`. Reuse its dates and `mapping_revision` for `hitkeep_get_search_console_context` or `hitkeep_get_search_console_landings` with the exact saved page URL.
+- Compare matched periods with `hitkeep_get_site_overview` and `hitkeep_get_breakdown` using `compare_from` and `compare_to`. Cite `comparison_basis`. Check `hitkeep_get_annotations` for context.
+- For measurement changes check `hitkeep_get_tracking_status` or `hitkeep_get_excluded_crawlers`. For engagement use `hitkeep_get_entry_journeys` and `hitkeep_get_visible_time`.
+- Check organic clicks with `hitkeep_get_search_console_performance`. Reuse its Pacific dates and `mapping_revision` for `hitkeep_get_search_console_context` or `hitkeep_get_search_console_landings` with the exact overall Web page URL. If only `hitkeep_get_search_console` exists, label its imported coverage.

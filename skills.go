@@ -11,14 +11,12 @@ import (
 	"io/fs"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 )
 
-//go:embed skills/hitkeep-analytics/references/procedure.md skills/hitkeep-traffic-diagnosis/references/procedure.md skills/hitkeep-ai-visibility-analyst/references/procedure.md skills/hitkeep-ecommerce-analyst/references/procedure.md skills/hitkeep-tracking-verifier/references/procedure.md
-var procedureFS embed.FS
-
-//go:embed skills/hitkeep-analytics/SKILL.md skills/hitkeep-traffic-diagnosis/SKILL.md skills/hitkeep-ai-visibility-analyst/SKILL.md skills/hitkeep-ecommerce-analyst/SKILL.md skills/hitkeep-tracking-verifier/SKILL.md
-var adapterFS embed.FS
+//go:embed skills/hitkeep-*/SKILL.md skills/hitkeep-*/references/procedure.md
+var files embed.FS
 
 var canonicalSkills = []string{
 	"hitkeep-analytics",
@@ -42,9 +40,13 @@ type Procedure struct {
 
 // AnalyticsProcedures returns each embedded transport-neutral procedure, titled by its heading.
 func AnalyticsProcedures() []Procedure {
+	return slices.Clone(procedures())
+}
+
+var procedures = sync.OnceValue(func() []Procedure {
 	out := make([]Procedure, 0, len(canonicalSkills))
 	for _, name := range canonicalSkills {
-		data, err := procedureFS.ReadFile("skills/" + name + "/references/procedure.md")
+		data, err := PublicFile(name + "/references/procedure.md")
 		if err != nil {
 			continue
 		}
@@ -57,18 +59,21 @@ func AnalyticsProcedures() []Procedure {
 		})
 	}
 	return out
-}
+})
 
 // EmbeddedAnalyticsProcedurePack returns the concatenated transport-neutral
 // analytics procedures used to ground HitKeep Ask AI.
 func EmbeddedAnalyticsProcedurePack() string {
-	procedures := AnalyticsProcedures()
-	parts := make([]string, 0, len(procedures))
-	for _, p := range procedures {
+	return procedurePack()
+}
+
+var procedurePack = sync.OnceValue(func() string {
+	parts := make([]string, 0, len(canonicalSkills))
+	for _, p := range procedures() {
 		parts = append(parts, p.Markdown)
 	}
 	return strings.Join(parts, "\n\n---\n\n")
-}
+})
 
 // PublicFile returns a canonical SKILL.md adapter or its references/procedure.md.
 // Name must be "<skill>/SKILL.md" or "<skill>/references/procedure.md".
@@ -78,10 +83,8 @@ func PublicFile(name string) ([]byte, error) {
 		return nil, fs.ErrNotExist
 	}
 	switch rel {
-	case "SKILL.md":
-		return adapterFS.ReadFile("skills/" + name)
-	case "references/procedure.md":
-		return procedureFS.ReadFile("skills/" + name)
+	case "SKILL.md", "references/procedure.md":
+		return files.ReadFile("skills/" + name)
 	default:
 		return nil, fs.ErrNotExist
 	}
@@ -136,7 +139,21 @@ func PublicArchive(name string) ([]byte, error) {
 
 // PublicIndex derives descriptions and SHA-256 digests from the embedded skills.
 func PublicIndex(base string) (DiscoveryIndex, error) {
+	index, err := discoveryIndex()
+	if err != nil {
+		return DiscoveryIndex{}, err
+	}
 	base = strings.TrimRight(strings.TrimSpace(base), "/")
+	index.Skills = slices.Clone(index.Skills)
+	for i := range index.Skills {
+		index.Skills[i].URL = base + index.Skills[i].URL
+	}
+	return index, nil
+}
+
+// Archives and digests are identical across deployments. Keep the origin
+// out of the cached entries so instances with different prefixes stay isolated.
+var discoveryIndex = sync.OnceValues(func() (DiscoveryIndex, error) {
 	index := DiscoveryIndex{
 		Schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
 		Skills: make([]DiscoverySkill, 0, len(canonicalSkills)),
@@ -161,12 +178,12 @@ func PublicIndex(base string) (DiscoveryIndex, error) {
 			Name:        name,
 			Type:        "archive",
 			Description: desc,
-			URL:         base + "/skills/" + name + "/skill.zip",
+			URL:         "/skills/" + name + "/skill.zip",
 			Digest:      fmt.Sprintf("sha256:%x", sha256.Sum256(artifact)),
 		})
 	}
 	return index, nil
-}
+})
 
 // parseFrontmatter extracts exact name and description keys from SKILL.md YAML frontmatter
 // without external dependencies, rejecting unknown keys or unclosed blocks.

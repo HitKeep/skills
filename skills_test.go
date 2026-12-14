@@ -113,6 +113,23 @@ func TestSharedReportAdapters(t *testing.T) {
 	}
 }
 
+func TestCallersCannotChangeEmbeddedSkills(t *testing.T) {
+	procs := AnalyticsProcedures()
+	procs[0].Markdown = "changed"
+	if AnalyticsProcedures()[0].Markdown == "changed" {
+		t.Fatal("procedure mutation leaked between callers")
+	}
+	index, err := PublicIndex("https://first.example/")
+	if err != nil {
+		t.Fatal(err)
+	}
+	index.Skills[0].URL = "changed"
+	other, err := PublicIndex("https://second.example/prefix/")
+	if err != nil || !strings.HasPrefix(other.Skills[0].URL, "https://second.example/prefix/skills/") {
+		t.Fatalf("skill URL leaked between instances: %v", err)
+	}
+}
+
 func TestPublicArchiveAndIndexDeterminism(t *testing.T) {
 	idx, err := PublicIndex("https://analytics.example.com/")
 	if err != nil {

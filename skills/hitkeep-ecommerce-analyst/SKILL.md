@@ -1,15 +1,12 @@
 ---
 name: hitkeep-ecommerce-analyst
-description: 'Use this skill whenever the user asks about HitKeep revenue, orders, average order value, products, campaign revenue, ROAS or ROI evidence, goal conversion, checkout or SaaS/lead funnel drop-off, funnel step timing, page dwell vs transition bottlenecks, or per-dimension funnel breakdowns (entry_source, ai_source, device, country, browser, landing, UTM).'
+description: 'Use for HitKeep ecommerce, revenue, orders, average order value, products, UTM campaign ROAS or ROI, goal conversion, checkout or SaaS signup funnel drop-off, step timing, page dwell versus transition bottlenecks and breakdowns by entry_source, device, country, browser or landing page.'
 ---
 
 # HitKeep Ecommerce & Funnel Analyst
 
-Read [procedure.md](references/procedure.md) and follow it as the canonical conversion-analysis procedure.
+Read [procedure.md](references/procedure.md). Use only available production HitKeep MCP aggregates. Report missing evidence.
 
-## External-agent adapter
-
-- Use production HitKeep MCP for scoped aggregate reports and official docs. Inspect live tool schemas instead of copying dimensions or limits here.
-- For ecommerce questions, combine `hitkeep_get_site_overview` (goals/traffic baseline) with `hitkeep_get_ecommerce`.
-- For checkout, signup, or lead funnels, read funnel IDs from `hitkeep_get_site_overview` (`sections: ["goals"]`), then call `hitkeep_get_funnel_stats` with optional `filters` (including `landing` or `entry_source`) and a first-touch `breakdown`. Use `hitkeep_get_entry_journeys` with `goal_id` to inspect which source + landing-page paths convert.
-- Keep analysis aggregate-only; route customer-level orders or raw events to supported exports or takeout.
+- Compare `hitkeep_get_ecommerce` with a traffic baseline from `hitkeep_get_site_overview`. Request only the sections needed.
+- Get funnel IDs from the overview with `sections: ["goals"]`. Pass a funnel ID, supported filters and an optional first-touch `breakdown` to `hitkeep_get_funnel_stats`.
+- For conversion by source and landing page use `hitkeep_get_entry_journeys` with `goal_id`. For event properties, call `hitkeep_get_event_breakdown` without `property_key` first, then use a returned key.

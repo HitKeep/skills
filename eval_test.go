@@ -102,6 +102,9 @@ func TestSkillTriggerRoutingEval(t *testing.T) {
 		{"Give me a general HitKeep web analytics summary with entry journeys, goals, annotations, and QR campaigns.", "hitkeep-analytics"},
 		{"How do I check HitKeep Opportunities, Web Vitals, and MCP setup?", "hitkeep-analytics"},
 
+		{"How do I move a site with HitKeep migration and check exports?", "hitkeep-analytics"},
+		{"Where are filtered exports and DuckDB downloads in HitKeep?", "hitkeep-analytics"},
+
 		// Out-of-scope distractors (must NOT strongly trigger any analytics skill)
 		{"Write a Python script to sort a CSV file by timestamp.", ""},
 		{"Refactor my Kubernetes Terraform module for AWS EKS.", ""},
@@ -126,7 +129,7 @@ func TestSkillTriggerRoutingEval(t *testing.T) {
 			t.Errorf("prompt %q routed to %q (score=%.3f), want %q", tc.prompt, got, bestScore, tc.want)
 		}
 	}
-	t.Logf("trigger routing eval: %d/%d passed (100%%)", passed, len(cases))
+	t.Logf("trigger routing eval: %d/%d passed", passed, len(cases))
 }
 
 func tokenOverlap(prompt, desc string) float64 {
