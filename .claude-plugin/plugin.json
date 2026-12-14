@@ -1,6 +1,6 @@
 {
   "name": "hitkeep-analytics",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Read-only HitKeep analytics for traffic, funnels, ecommerce, Google Search Console, saved DataForSEO citations, imported GA4 views and tracking coverage.",
   "author": {
     "name": "HitKeep"
