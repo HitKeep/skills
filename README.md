@@ -1,6 +1,6 @@
-# Official HitKeep Analytics Skills
+# HitKeep analytics skills
 
-Canonical repository for HitKeep's read-only product analytics skills, Claude Code & Codex marketplace packages, and zero-dependency Go embed module (`github.com/HitKeep/skills`).
+Use these [read-only skills](https://hitkeep.com/guides/integrations/hitkeep-agent-skills/) with Claude Code, Codex and other compatible assistants. The repository also provides the Go module used by HitKeep’s Ask AI.
 
 ## Included Skills
 
@@ -14,7 +14,7 @@ Canonical repository for HitKeep's read-only product analytics skills, Claude Co
 
 Each skill includes an external MCP adapter in `SKILL.md`, a shared interpretation guide in `references/procedure.md` and display metadata in `agents/openai.yaml`. HitKeep embeds only the guides in Ask AI and MCP prompts.
 
-## Install
+## Get started
 
 ### Claude Code Marketplace
 
@@ -51,7 +51,9 @@ Check `server/discover` for `io.modelcontextprotocol/skills`. On compatible serv
 - DataForSEO snapshots come from prior, manually confirmed checks. Reading them makes no provider call and incurs no charge. Compare the same platform, location and language across capture times. The Google platform here covers AI Overviews. A check with no matching row has unknown metrics.
 - Crawler requests, AI referral sessions and source mentions measure different things. A later referral to a fetched page cannot identify a particular answer or citation.
 
-## Validate Locally
+## Contributing
+
+We welcome [AI-assisted contributions](https://github.com/HitKeep/.github/blob/main/CONTRIBUTING.md). Keep skill guidance consistent with the tools a connected HitKeep instance exposes. Use synthetic examples and run the package tests.
 
 ```bash
 go test -race -v ./...
