@@ -84,6 +84,7 @@ func TestSkillTriggerRoutingEval(t *testing.T) {
 		// hitkeep-ai-visibility-analyst
 		{"Compare Google AI Overviews and AI Mode with our Search Console performance.", "hitkeep-ai-visibility-analyst"},
 		{"Are the saved DataForSEO source citations for ChatGPT missing or zero?", "hitkeep-ai-visibility-analyst"},
+		{"Which DataForSEO cited prompts have the most AI keyword search volume?", "hitkeep-ai-visibility-analyst"},
 		{"How many GPTBot and ClaudeBot crawler fetches hit our docs vs ChatGPT referrals?", "hitkeep-ai-visibility-analyst"},
 		{"Check AI visibility citation yield and fetch status failures for PerplexityBot.", "hitkeep-ai-visibility-analyst"},
 		{"Compare AI discovery with organic Search Console traffic and AI-source funnel conversions.", "hitkeep-ai-visibility-analyst"},

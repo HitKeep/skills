@@ -9,7 +9,7 @@ Use these [read-only skills](https://hitkeep.com/guides/integrations/hitkeep-age
 | `hitkeep-analytics` | Saved segments, imported GA4 views, Search Console landing outcomes, goals, entry journeys, export guidance, site migration and setup. |
 | `hitkeep-traffic-diagnosis` | Traffic spikes, drops, same-weekday comparisons, top-moving pages/sources, and engagement checks. |
 | `hitkeep-ecommerce-analyst` | Revenue, orders, AOV, UTM ROI, and funnel step timing, dwell vs transition bottlenecks, and per-dimension breakdowns. |
-| `hitkeep-ai-visibility-analyst` | Google AI search performance, saved DataForSEO source citations, crawler activity and referral conversions. |
+| `hitkeep-ai-visibility-analyst` | Google AI search performance, saved DataForSEO citations, prompts and keyword volumes, crawler activity and referral conversions. |
 | `hitkeep-tracking-verifier` | Reported tracker version, automatic events, visible-time coverage, crawler exclusions and proxy diagnostics. |
 
 Each skill includes an external MCP adapter in `SKILL.md`, a shared interpretation guide in `references/procedure.md` and display metadata in `agents/openai.yaml`. HitKeep embeds only the guides in Ask AI and MCP prompts.
@@ -49,6 +49,7 @@ Check `server/discover` for `io.modelcontextprotocol/skills`. On compatible serv
 
 - Search Console combines AI Overviews and AI Mode in its Google AI report. Compare it separately with overall Web performance. The traffic overlay uses matching Pacific dates and all-site activity. Landing outcomes cover all sources.
 - DataForSEO snapshots come from prior, manually confirmed checks. Reading them makes no provider call and incurs no charge. Compare the same platform, location and language across capture times. The Google platform here covers AI Overviews. A check with no matching row has unknown metrics.
+- When available, cited prompts pair sampled questions with source URLs. Keyword volume estimates apply to a market across platforms. Compare the same keyword and market month by month.
 - Crawler requests, AI referral sessions and source mentions measure different things. A later referral to a fetched page cannot identify a particular answer or citation.
 
 ## Contributing
