@@ -90,6 +90,7 @@ func TestSkillTriggerRoutingEval(t *testing.T) {
 		{"Compare AI discovery with organic Search Console traffic and AI-source funnel conversions.", "hitkeep-ai-visibility-analyst"},
 
 		// hitkeep-tracking-verifier
+		{"Verify a fresh pageview on our new HitKeep install.", "hitkeep-tracking-verifier"},
 		{"Verify tracker version and stale proxy caches.", "hitkeep-tracking-verifier"},
 		{"How many excluded crawler requests came from OAI-SearchBot?", "hitkeep-tracking-verifier"},
 		{"Is HitKeep tracking installed and firing? We see missing pageviews and zero reports.", "hitkeep-tracking-verifier"},
