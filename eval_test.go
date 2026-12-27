@@ -98,6 +98,7 @@ func TestSkillTriggerRoutingEval(t *testing.T) {
 		{"Check why visible-time dwell gaps appear on our WordPress install with Do Not Track.", "hitkeep-tracking-verifier"},
 
 		// hitkeep-analytics (general / multi-surface)
+		{"When were my saved Opportunities measured?", "hitkeep-analytics"},
 		{"Read the exact daily GA4 views in this imported history.", "hitkeep-analytics"},
 		{"What are the Search Console landing outcomes by page?", "hitkeep-analytics"},
 		{"Show saved segments for the reported site.", "hitkeep-analytics"},

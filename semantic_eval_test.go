@@ -24,6 +24,75 @@ func guidance(t *testing.T, path string, rules ...string) string {
 	return body
 }
 
+func TestOpportunityObservationGuidance(t *testing.T) {
+	const skill = "hitkeep-analytics/"
+	guidance(t, skill+"SKILL.md", "saved results for `site_id`", "workflow `status`", "`observation.state`", "If absent, freshness is unknown")
+	procedure := guidance(t, skill+"references/procedure.md", "Cite only successful reads", "If absent, freshness is unknown",
+		"`no_signal` or `incomplete`, label evidence as earlier", "Cite `last_observed` if present", "Never infer freshness from `updated_at`",
+		"Search dates are requested and may have gaps", "Checkout findings are site-wide")
+	// Read the documented date fields. A workflow edit on May 9 and the
+	// latest check on May 1–7 must not re-date the retained April count.
+	pair := regexp.MustCompile("For `observed` cite `([a-z_]+)` and `([a-z_]+)`").FindStringSubmatch(procedure)
+	if len(pair) != 3 {
+		t.Fatal("missing opportunity measurement window")
+	}
+	checked := map[string]string{"from": "May 1", "to": "May 7", "updated_at": "May 9"}
+	earlier := map[string]string{"from": "April 1", "to": "April 7"}
+	for _, tc := range []struct {
+		name, state  string
+		lastObserved map[string]string
+		want         string
+	}{
+		{"Legacy saved item", "", nil, "unknown"},
+		{"Observed", "observed", nil, "May 1–May 7"},
+		{"Keine neue Auffälligkeit", "no_signal", earlier, "April 1–April 7"},
+		{"Incomplete refresh", "incomplete", earlier, "April 1–April 7"},
+		{"Missing earlier dates", "incomplete", nil, "unknown"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var window map[string]string
+			switch tc.state {
+			case "observed":
+				window = checked
+			case "no_signal", "incomplete":
+				window = tc.lastObserved
+			}
+			got := "unknown"
+			if from, to := window[pair[1]], window[pair[2]]; from != "" && to != "" {
+				got = from + "–" + to
+			}
+			if got != tc.want {
+				t.Errorf("evidence period = %s, want %s", got, tc.want)
+			}
+		})
+	}
+}
+
+func TestVisibleTimeEvidence(t *testing.T) {
+	const skill = "hitkeep-tracking-verifier/"
+	guidance(t, "hitkeep-traffic-diagnosis/SKILL.md", "`site_id`, `from` and `to`", "`hitkeep_get_entry_journeys`", "flag unverified scope")
+	adapter := guidance(t, skill+"SKILL.md", "`site_id`, `from` and `to`", "Flag missing scope")
+	guidance(t, skill+"references/procedure.md", "Null means unmeasured")
+	pair := regexp.MustCompile("`([a-z_]+)` / `([a-z_]+)` per path").FindStringSubmatch(adapter)
+	if len(pair) != 3 {
+		t.Fatal("missing visible-time sample ratio")
+	}
+	// Test the actual published field names and denominator order.
+	for _, tc := range []struct {
+		measured, tracked int
+		want              string
+	}{{2, 10, "20%"}, {0, 10, "0%"}, {0, 0, "unknown"}} {
+		row := map[string]int{"measured_views": tc.measured, "tracked_views": tc.tracked}
+		got := "unknown"
+		if n := row[pair[2]]; n > 0 {
+			got = fmt.Sprintf("%g%%", 100*float64(row[pair[1]])/float64(n))
+		}
+		if got != tc.want {
+			t.Errorf("coverage = %s, want %s", got, tc.want)
+		}
+	}
+}
+
 func TestVerifyInstallation(t *testing.T) {
 	const skill = "hitkeep-tracking-verifier/"
 	guidance(t, skill+"SKILL.md", "read-only", "separate permission", "Compose", "NixOS", "Cloudflare Worker", "only `site_id`", "`last_hit_at` can lag")

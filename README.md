@@ -6,7 +6,7 @@ Use these [read-only skills](https://hitkeep.com/guides/integrations/hitkeep-age
 
 | Skill | Purpose |
 | --- | --- |
-| `hitkeep-analytics` | Saved segments, imported GA4 views, Search Console landing outcomes, goals, entry journeys, export guidance, site migration and setup. |
+| `hitkeep-analytics` | Saved segments, imported GA4 views, Search Console landing outcomes, goals, entry journeys, saved Opportunities, export guidance, site migration and setup. |
 | `hitkeep-traffic-diagnosis` | Traffic spikes, drops, same-weekday comparisons, top-moving pages/sources, and engagement checks. |
 | `hitkeep-ecommerce-analyst` | Revenue, orders, AOV, UTM ROI, and funnel step timing, dwell vs transition bottlenecks, and per-dimension breakdowns. |
 | `hitkeep-ai-visibility-analyst` | Google AI search performance, saved DataForSEO citations, prompts and keyword volumes, crawler activity and referral conversions. |
@@ -32,7 +32,7 @@ npx skills add HitKeep/skills
 ### Go (HitKeep server / Ask AI embedding)
 
 ```bash
-go get github.com/HitKeep/skills@v1.3.0
+go get github.com/HitKeep/skills@v1.3.1
 ```
 
 ## Connect an Assistant
@@ -44,6 +44,11 @@ Check which tools your connected server exposes. Report unavailable evidence and
 ## Discover skills over MCP
 
 Check `server/discover` for `io.modelcontextprotocol/skills`. On compatible servers, `skills/list` returns all five manifests. Pass a full URI such as `skill://hitkeep-analytics/SKILL.md` to `skills/get` for one manifest. Read the listed files with `resources/read` as needed and verify their byte counts and SHA-256 digests before loading them. Reading a resource grants no permissions. Clients without the extension can use the existing prompts.
+
+## What dates and counts can I trust?
+
+- **I saved an Opportunity today. Is the count from today?** Saving changes its workflow status. For `observed` use the check’s date range. With `no_signal`, the check found no new signal. With `incomplete`, it lacked full evidence. In both cases, date the earlier count from `last_observed` when present. If the report omits the observation or its measurement dates, say the date is unknown. Reading saved findings does not refresh them.
+- **Do two visible-time samples cover all ten views?** They cover 20% of that path’s tracked views. A missing median means the time is unknown. Before comparing with entry journeys, match the site, filters and both dates. Older reports may omit the site or dates. Flag that gap and withhold the comparison.
 
 ## Reading AI visibility
 
