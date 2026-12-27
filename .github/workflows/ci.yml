@@ -21,3 +21,14 @@ jobs:
           cache: false
       - run: go test -race -v ./...
       - run: go vet ./...
+      - name: Check reproducible flat release downloads
+        run: |
+          bash scripts/build-release.sh dist v0.0.0
+          bash scripts/build-release.sh "$RUNNER_TEMP/repeat" v0.0.0
+          diff -r dist "$RUNNER_TEMP/repeat"
+          cd "$RUNNER_TEMP/repeat"
+          mv index.json withheld
+          if sha256sum --check SHA256SUMS; then exit 1; fi
+          mv withheld index.json
+          printf x >> hitkeep-analytics-0.0.0.zip
+          if sha256sum --check SHA256SUMS; then exit 1; fi

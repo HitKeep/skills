@@ -1,4 +1,4 @@
 interface:
   display_name: "Verify HitKeep Tracking"
   short_description: "Check tracker version, visible time and excluded crawlers"
-  default_prompt: "Use $hitkeep-tracking-verifier to check this installation, measured views and excluded crawler requests."
+  default_prompt: "Use $hitkeep-tracking-verifier to confirm one fresh pageview in Live by path and time after a baseline, then check events separately."

@@ -97,8 +97,9 @@ func TestSharedReportAdapters(t *testing.T) {
 	tools := map[string][]string{
 		"hitkeep-analytics":             {"list_saved_segments", "get_ga4_views", "get_search_console_landings"},
 		"hitkeep-ai-visibility-analyst": {"get_ai_activity", "get_dataforseo_citations", "get_search_console_performance", "get_search_console_context"},
-		"hitkeep-traffic-diagnosis":     {"get_search_console_performance", "get_search_console_landings", "get_visible_time"},
-		"hitkeep-tracking-verifier":     {"get_tracking_status", "get_excluded_crawlers", "get_visible_time"},
+		"hitkeep-traffic-diagnosis":     {"get_site_overview", "get_breakdown", "get_search_console_performance", "get_search_console_landings", "get_visible_time"},
+		"hitkeep-tracking-verifier":     {"get_tracking_status", "get_excluded_crawlers", "get_visible_time", "get_event_names", "get_event_breakdown"},
+		"hitkeep-ecommerce-analyst":     {"get_ecommerce", "get_site_overview", "get_funnel_stats", "get_entry_journeys", "get_event_breakdown"},
 	}
 	for name, reads := range tools {
 		adapter, err := PublicFile(name + "/SKILL.md")
