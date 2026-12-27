@@ -32,7 +32,7 @@ npx skills add HitKeep/skills
 ### Go (HitKeep server / Ask AI embedding)
 
 ```bash
-go get github.com/HitKeep/skills@v1.3.0
+go get github.com/HitKeep/skills@v1.3.1
 ```
 
 ## Connect an Assistant
